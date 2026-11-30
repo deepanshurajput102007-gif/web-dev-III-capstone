@@ -1,4 +1,4 @@
-const API_BASE = `${(import.meta.env.VITE_API_URL || 'https://web-dev-iii-capstone-78ko.onrender.com').replace(/\/$/, '')}/api`;
+const API_BASE = (import.meta.env.VITE_API_URL || 'https://web-dev-iii-capstone-78ko.onrender.com').replace(/\/$/, '');
 
 export async function apiRequest(path, options = {}) {
   const token = localStorage.getItem('campusvoice_token');
