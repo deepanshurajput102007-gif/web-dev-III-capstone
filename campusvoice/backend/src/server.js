@@ -74,10 +74,24 @@ const PORT = Number(process.env.PORT) || 5000;
 
 async function startServer() {
   await connectDB();
+
+  const mongoose = require('mongoose');
+
+  mongoose.connection.on('connected', () => {
+    console.log('✅ CampusVoice MongoDB Connected!');
+    console.log('Database:', mongoose.connection.name);
+    console.log('Host:', mongoose.connection.host);
+  });
+
+  mongoose.connection.on('error', (err) => {
+    console.error('❌ MongoDB Error:', err.message);
+  });
+
   server.listen(PORT, () => {
-    console.log(`CampusVoice server running on http://localhost:${PORT}`);
+    console.log(`CampusVoice server running on port ${PORT}`);
   });
 }
+
 
 if (require.main === module) {
   startServer().catch((err) => {
