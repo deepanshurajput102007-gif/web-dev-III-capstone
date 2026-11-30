@@ -1,0 +1,13 @@
+{
+  "name": "campusvoice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CampusVoice - Grievance Management System (MERN + Socket.IO)",
+  "scripts": {
+    "seed": "npm --prefix backend run seed",
+    "dev:backend": "npm --prefix backend run dev",
+    "start:backend": "npm --prefix backend run start",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build"
+  }
+}
